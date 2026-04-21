@@ -14,7 +14,7 @@ import DoctorsPage from "./Pages/DoctorPage";
 import PatientsPage from "./Pages/PatientsPage";
 import AppointmentPage from "./Pages/AppointmentPage";
 import PatientPanel from "./components/PatientPanel";
-import DashboardPage from "./pages/DashboardPage"; // Not: Klasör adın bazen Pages bazen pages olarak yazılmış, hata verirse importu düzelt.
+import DashboardPage from "./Pages/DashboardPage"; // Not: Klasör adın bazen Pages bazen pages olarak yazılmış, hata verirse importu düzelt.
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
