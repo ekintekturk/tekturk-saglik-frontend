@@ -7,8 +7,9 @@ const Header = () => {
   // tokendan kullanıcı bilgilerini çözen fonksiyon
   const getUserInfo = () => {
     const token = localStorage.getItem("token");
-    if (!token) return { name: "Bilinmeyen Kullanıcı", role: "Personel" };
+    if (!token) return { name: "Unknown", role: "Staff" };
     try {
+      const base64Url = token.split(",")[1];
       const base64Url = base64Url.replace(/-/g, "+").replace(/-/g, "/");
       const jsonPayload = decodeURIComponent(
         window
@@ -17,25 +18,25 @@ const Header = () => {
           .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
           .join(""),
       );
-      const payload = JSON.parse(jsonPayLoad);
+      const payload = JSON.parse(jsonPayload);
       return {
         name:
           payload[
             "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-          ]?.split("@")[0] || "Kullanıcı",
+          ]?.split("@")[0] || "User",
         role:
           payload[
             "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
           ] === "Admin"
-            ? "Sistem Yöneticisi"
-            : "Doktor / Personel",
+            ? "System Admin"
+            : "Doctor/Staff",
       };
     } catch (error) {
-      return { name: "Hata", role: "Bilinmiyor" };
+      return { name: "Error", role: "Unknown" };
     }
   };
   const user = getUserInfo();
-  const handeLogout = () => {
+  const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/");
     window.location.reload();
@@ -43,8 +44,8 @@ const Header = () => {
   return (
     <div className="bg-white shadow-sm py-3 px-4 d-flex justify-content-between align-items-center mb-4 rounded">
       <div>
-        <h4 className="m-0 fw-bold text-primary">Tektürk Sağlık Sistemleri</h4>
-        <span className="text-muted small">Kurumsal Yönetim Paneli</span>
+        <h4 className="m-0 fw-bold text-primary">Tektürk Health Systems</h4>
+        <span className="text-muted small">Corporate Management Panel</span>
       </div>
       <div className="d-flex align-items-center gap-3">
         <div className="text-end">
@@ -61,7 +62,7 @@ const Header = () => {
           onClick={handleLogout}
           className="btn btn-sm btn-outline-danger ms-2 fw-bold"
         >
-          Çıkış Yap
+          Logout
         </button>
       </div>
     </div>
