@@ -14,7 +14,7 @@ import DoctorsPage from "./Pages/DoctorPage";
 import PatientsPage from "./Pages/PatientsPage";
 import AppointmentPage from "./Pages/AppointmentPage";
 import PatientPanel from "./components/PatientPanel";
-import DashboardPage from "./Pages/DashboardPage"; // Not: Klasör adın bazen Pages bazen pages olarak yazılmış, hata verirse importu düzelt.
+import DashboardPage from "./Pages/DashboardPage";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
@@ -65,32 +65,34 @@ function App() {
   return (
     <Router>
       <div className="d-flex vh-100 overflow-hidden">
-        {/* SOL MENÜ - Sidebar'ın da sadece yetkili linkleri göstermesini sağlaman gerekecek! */}
+        {/* SOL MENÜ */}
         <Sidebar onLogout={handleLogout} userRole={role} />
 
         {/* SAĞ İÇERİK ALANI */}
         <div className="d-flex flex-column flex-grow-1 bg-light">
           <header className="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
-            <h5 className="m-0 text-primary fw-bold">
-              Tektürk Hastane Otomasyonu
-            </h5>
+            <h5 className="m-0 text-primary fw-bold">Tektürk Health Systems</h5>
             <div className="d-flex align-items-center gap-3">
               <div className="text-end d-none d-sm-block">
                 <div
                   className="fw-bold text-dark"
                   style={{ lineHeight: "1.2" }}
                 >
-                  {localStorage.getItem("userName") || "Kullanıcı"}
+                  {/* İŞTE SİHİRLİ DOKUNUŞ BURADA: Admin ise direkt System Admin yazacak! */}
+                  {role === "Admin"
+                    ? "System Admin"
+                    : localStorage.getItem("userName") || "User"}
                 </div>
                 <div
                   className="text-muted"
                   style={{ fontSize: "0.8rem", fontWeight: "500" }}
                 >
-                  {localStorage.getItem("userRole") === "Doctor"
-                    ? "Doktor Paneli"
-                    : localStorage.getItem("userRole") === "Admin"
-                      ? "Yönetici Paneli"
-                      : "Hasta Portalı"}
+                  {/* ALT BAŞLIKLAR DA İNGİLİZCE YAPILDI */}
+                  {role === "Doctor"
+                    ? "Doctor Panel"
+                    : role === "Admin"
+                      ? "Management Panel"
+                      : "Patient Portal"}
                 </div>
               </div>
               <img
@@ -104,7 +106,7 @@ function App() {
               />
             </div>
             <span className="badge bg-success px-3 py-2 text-white shadow-sm">
-              Aktif Oturum: {role}
+              Active Role: {role}
             </span>
           </header>
 
@@ -114,13 +116,11 @@ function App() {
               style={{ borderRadius: "15px" }}
             >
               <Routes>
-                {/* Dinamik Ana Sayfa Yönlendirmesi (F5 Bug'ı Çözümü) */}
                 <Route
                   path="/"
                   element={<Navigate to={getDefaultRoute()} replace />}
                 />
 
-                {/* SADECE ADMİN GÖREBİLİR */}
                 <Route
                   path="/dashboard"
                   element={
@@ -146,7 +146,6 @@ function App() {
                   }
                 />
 
-                {/* ADMİN VE DOKTOR GÖREBİLİR */}
                 <Route
                   path="/patients"
                   element={
@@ -156,7 +155,6 @@ function App() {
                   }
                 />
 
-                {/* SADECE HASTA GÖREBİLİR */}
                 <Route
                   path="/my-portal"
                   element={
@@ -174,7 +172,6 @@ function App() {
                   }
                 />
 
-                {/* Bilinmeyen url girilirse */}
                 <Route
                   path="*"
                   element={<Navigate to={getDefaultRoute()} replace />}
