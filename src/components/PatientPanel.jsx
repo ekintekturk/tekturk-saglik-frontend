@@ -20,7 +20,7 @@ const PatientPanel = () => {
           return;
         }
 
-        // ARTIK TOKEN ÇÖZMEK VEYA LİSTEDE ARAMAK YOK! DİREKT C#'A "BEN KİMİM?" DİYE SORUYORUZ!
+        // DİREKT C#'A "BEN KİMİM?" DİYE SORUYORUZ
         const response = await axios.get(
           "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/myprofile",
           {
@@ -51,8 +51,11 @@ const PatientPanel = () => {
   if (loading) {
     return (
       <div className="text-center mt-5">
-        <div className="spinner-border text-primary"></div>
-        <p className="mt-2 fw-bold text-muted">
+        <div
+          className="spinner-border text-primary"
+          style={{ width: "3rem", height: "3rem" }}
+        ></div>
+        <p className="mt-3 fw-bold text-muted">
           Sağlık verileriniz E-Nabız üzerinden yükleniyor...
         </p>
       </div>
@@ -69,11 +72,14 @@ const PatientPanel = () => {
   }
 
   return (
-    <div className="container py-4">
+    <div className="container-fluid py-2">
       {/* KARŞILAMA VE PROFİL KARTI */}
       <div
         className="card border-0 shadow-sm mb-4 bg-primary text-white"
-        style={{ borderRadius: "15px" }}
+        style={{
+          borderRadius: "15px",
+          backgroundImage: "linear-gradient(45deg, #0d6efd, #0dcaf0)",
+        }}
       >
         <div className="card-body p-4 d-flex justify-content-between align-items-center">
           <div>
@@ -96,19 +102,21 @@ const PatientPanel = () => {
             className="card border-0 shadow-sm h-100"
             style={{ borderRadius: "15px" }}
           >
-            <div className="card-body">
+            <div className="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+              <h5 className="fw-bold text-primary">📅 Randevularım</h5>
+            </div>
+            <div className="card-body p-4">
               {patientData.appointments &&
               patientData.appointments.length > 0 ? (
-                <div className="d-flex flex-column gap-2">
+                <div className="d-flex flex-column gap-3">
                   {patientData.appointments.map((app, i) => (
                     <div
                       key={i}
-                      className="alert alert-light border shadow-sm rounded p-3 mb-0"
+                      className="alert alert-light border shadow-sm rounded p-3 mb-0 border-start border-warning border-4"
                     >
-                      <span className="badge bg-warning text-dark mb-2">
+                      <span className="badge bg-warning text-dark mb-2 shadow-sm">
                         Yaklaşan
                       </span>
-                      {/* C# tarafındaki sütun isimlerine göre buraları değiştirebilirsin */}
                       <h6 className="fw-bold mb-1">
                         {app.departmentName ?? "Poliklinik"}
                       </h6>
@@ -128,13 +136,14 @@ const PatientPanel = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center p-3 text-muted small border border-dashed rounded">
+                <div className="text-center p-4 text-muted small border border-dashed rounded bg-light">
+                  <div className="fs-1 mb-2">📭</div>
                   Aktif randevunuz bulunmamaktadır.
                 </div>
               )}
               <button
-                onClick={() => navigate("/appointment")} // BUNU EKLE (Senin randevu sayfanın URL'i /appointment ise)
-                className="btn btn-outline-primary w-100 fw-bold mt-2 shadow-sm"
+                onClick={() => navigate("/appointment")}
+                className="btn btn-outline-primary w-100 fw-bold mt-4 shadow-sm"
               >
                 + Yeni Randevu Al
               </button>
@@ -144,26 +153,29 @@ const PatientPanel = () => {
 
         {/* SAĞ KOLON: SAĞLIK VERİLERİ (AŞILAR, TANILAR, REÇETELER) */}
         <div className="col-lg-8">
-          <div className="row g-3 mb-4">
+          <div className="row g-4 mb-4">
+            {/* TANILAR */}
             <div className="col-md-6">
               <div
                 className="card border-0 shadow-sm h-100 bg-light"
                 style={{ borderRadius: "15px" }}
               >
                 <div className="card-body p-4">
-                  <h5 className="fw-bold text-danger mb-3">
+                  <h5 className="fw-bold text-danger mb-4">
                     📋 Teşhis ve Tanılar
                   </h5>
                   {patientData.diagnoses && patientData.diagnoses.length > 0 ? (
-                    <div className="d-flex flex-column gap-2">
+                    <div className="d-flex flex-column gap-3">
                       {patientData.diagnoses.map((d, i) => (
                         <div
                           key={i}
                           className="bg-white p-3 rounded border-start border-danger border-4 shadow-sm"
                         >
-                          <div className="fw-bold">{d.name}</div>
-                          <div className="small text-muted">
-                            {new Date(d.createdDate).toLocaleDateString()}
+                          <div className="fw-bold text-dark">{d.name}</div>
+                          <div className="small text-muted mt-1">
+                            {new Date(d.createdDate).toLocaleDateString(
+                              "tr-TR",
+                            )}
                           </div>
                         </div>
                       ))}
@@ -177,26 +189,34 @@ const PatientPanel = () => {
               </div>
             </div>
 
+            {/* REÇETELER */}
             <div className="col-md-6">
               <div
                 className="card border-0 shadow-sm h-100 bg-light"
                 style={{ borderRadius: "15px" }}
               >
                 <div className="card-body p-4">
-                  <h5 className="fw-bold text-primary mb-3">
+                  <h5 className="fw-bold text-primary mb-4">
                     💊 E-Reçetelerim
                   </h5>
                   {patientData.prescriptions &&
                   patientData.prescriptions.length > 0 ? (
-                    <div className="d-flex flex-column gap-2">
+                    <div className="d-flex flex-column gap-3">
                       {patientData.prescriptions.map((p, i) => (
                         <div
                           key={i}
                           className="bg-white p-3 rounded border-start border-primary border-4 shadow-sm"
                         >
-                          <div className="fw-bold">{p.medicationName}</div>
-                          <div className="small text-muted">
-                            {p.dosage} - {p.instructions}
+                          <div className="fw-bold text-dark">
+                            {p.medicationName}
+                          </div>
+                          <div className="small text-muted mt-1">
+                            <span className="fw-bold text-secondary">Doz:</span>{" "}
+                            {p.dosage} <br />
+                            <span className="fw-bold text-secondary">
+                              Kullanım:
+                            </span>{" "}
+                            {p.instructions}
                           </div>
                         </div>
                       ))}
@@ -211,57 +231,87 @@ const PatientPanel = () => {
             </div>
           </div>
 
-          {/* AŞI KARTI */}
-          <div
-            className="card border-0 shadow-sm"
-            style={{ borderRadius: "15px" }}
-          >
-            <div className="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
-              <h5 className="fw-bold text-success">💉 Dijital Aşı Kartı</h5>
+          {/* AŞI KARTI VE RAPORLAR YANYANA */}
+          <div className="row g-4">
+            <div className="col-md-7">
+              <div
+                className="card border-0 shadow-sm h-100"
+                style={{ borderRadius: "15px" }}
+              >
+                <div className="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                  <h5 className="fw-bold text-success">💉 Dijital Aşı Kartı</h5>
+                </div>
+                <div className="card-body p-4">
+                  {patientData.vaccinations &&
+                  patientData.vaccinations.length > 0 ? (
+                    <div className="table-responsive">
+                      <table className="table table-hover align-middle border">
+                        <thead className="table-light text-secondary small">
+                          <tr>
+                            <th>Aşı Adı</th>
+                            <th>Doz Bilgisi</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {patientData.vaccinations.map((v, i) => (
+                            <tr key={i}>
+                              <td className="fw-bold text-dark">
+                                {v.vaccineName}
+                              </td>
+                              <td>
+                                <span className="badge bg-info text-dark shadow-sm">
+                                  {v.doseNumber}
+                                </span>
+                              </td>
+                              <td className="text-muted small">
+                                {new Date(
+                                  v.administeredDate,
+                                ).toLocaleDateString("tr-TR")}
+                              </td>
+                              <td>
+                                <span className="badge bg-success shadow-sm">
+                                  ✅
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <div className="text-center p-3 bg-light rounded border border-dashed">
+                      <h6 className="fw-bold text-muted mb-0">
+                        Sistemde Kayıtlı Aşı Bulunamadı
+                      </h6>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="card-body p-4">
-              {patientData.vaccinations &&
-              patientData.vaccinations.length > 0 ? (
-                <div className="table-responsive">
-                  <table className="table table-hover align-middle border">
-                    <thead className="table-light">
-                      <tr>
-                        <th>Aşı Adı</th>
-                        <th>Doz Bilgisi</th>
-                        <th>Uygulama Tarihi</th>
-                        <th>Durum</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {patientData.vaccinations.map((v, i) => (
-                        <tr key={i}>
-                          <td className="fw-bold">{v.vaccineName}</td>
-                          <td>
-                            <span className="badge bg-info text-dark">
-                              {v.doseNumber}
-                            </span>
-                          </td>
-                          <td className="text-muted">
-                            {new Date(v.administeredDate).toLocaleDateString()}
-                          </td>
-                          <td>
-                            <span className="badge bg-success">
-                              ✅ Uygulandı
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+
+            {/* RAPORLAR BÖLÜMÜ (Yeni Eklenen Modül Hazırlığı) */}
+            <div className="col-md-5">
+              <div
+                className="card border-0 shadow-sm h-100 bg-dark text-white"
+                style={{ borderRadius: "15px" }}
+              >
+                <div className="card-body p-4 d-flex flex-column justify-content-center align-items-center text-center">
+                  <div className="display-4 mb-3">📄</div>
+                  <h5 className="fw-bold mb-2">Tıbbi Raporlar</h5>
+                  <p className="small text-white-50 mb-4">
+                    Tahlil sonuçlarınızı ve doktor raporlarınızı PDF formatında
+                    indirebilirsiniz.
+                  </p>
+                  <button
+                    className="btn btn-light fw-bold text-dark shadow w-100"
+                    disabled
+                  >
+                    Raporlarım (Yakında)
+                  </button>
                 </div>
-              ) : (
-                <div className="text-center p-4 bg-light rounded border border-dashed">
-                  <div className="fs-1 mb-2">🛡️</div>
-                  <h6 className="fw-bold text-muted">
-                    Sistemde Kayıtlı Aşı Bulunamadı
-                  </h6>
-                </div>
-              )}
+              </div>
             </div>
           </div>
         </div>
