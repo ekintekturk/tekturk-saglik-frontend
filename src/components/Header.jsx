@@ -9,8 +9,8 @@ const Header = () => {
     const token = localStorage.getItem("token");
     if (!token) return { name: "Unknown", role: "Staff" };
     try {
-      const base64Url = token.split(",")[1];
-      const base64Url = base64Url.replace(/-/g, "+").replace(/-/g, "/");
+      const base64Url = token.split(".")[1];
+      const base64 = base64Url.replace(/-/g, "+").replace(/-/g, "/");
       const jsonPayload = decodeURIComponent(
         window
           .atob(base64)
