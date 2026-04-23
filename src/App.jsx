@@ -78,7 +78,6 @@ function App() {
                   className="fw-bold text-dark"
                   style={{ lineHeight: "1.2" }}
                 >
-                  {/* İŞTE SİHİRLİ DOKUNUŞ BURADA: Admin ise direkt System Admin yazacak! */}
                   {role === "Admin"
                     ? "System Admin"
                     : localStorage.getItem("userName") || "User"}
@@ -87,7 +86,6 @@ function App() {
                   className="text-muted"
                   style={{ fontSize: "0.8rem", fontWeight: "500" }}
                 >
-                  {/* ALT BAŞLIKLAR DA İNGİLİZCE YAPILDI */}
                   {role === "Doctor"
                     ? "Doctor Panel"
                     : role === "Admin"
@@ -95,10 +93,14 @@ function App() {
                       : "Patient Portal"}
                 </div>
               </div>
+
+              {/* İŞTE DEĞİŞİKLİK BURADA: Admin ise SA logolu resmi, değilse normal resmi getir! */}
               <img
                 src={
-                  localStorage.getItem("userImage") ||
-                  "https://ui-avatars.com/api/?name=User"
+                  role === "Admin"
+                    ? "https://ui-avatars.com/api/?name=SA&background=0D6EFD&color=fff"
+                    : localStorage.getItem("userImage") ||
+                      "https://ui-avatars.com/api/?name=User"
                 }
                 alt="Profile"
                 className="rounded-circle border border-primary shadow-sm"
