@@ -25,8 +25,23 @@ function LoginPage({ onLogin }) {
       if (response.data.success) {
         const token = response.data.data;
         localStorage.setItem("token", token);
+
         try {
-          const payload = JSON.parse(atob(token.split(".")[1]));
+          // --- İŞTE TÜRKÇE KARAKTER ZIRHI BURADA! ---
+          // atob yerine UTF-8 destekli, özel token çözücü algoritma:
+          const base64Url = token.split(".")[1];
+          const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+          const jsonPayload = decodeURIComponent(
+            window
+              .atob(base64)
+              .split("")
+              .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+              .join(""),
+          );
+
+          const payload = JSON.parse(jsonPayload);
+          // ------------------------------------------
+
           const role =
             payload[
               "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
@@ -38,7 +53,8 @@ function LoginPage({ onLogin }) {
           const userImage =
             payload["ProfileImageUrl"] ||
             "https://ui-avatars.com/api/?name=User";
-          // hepsini cebimize koyuyoruz
+
+          // Hepsini cebimize koyuyoruz (Artık Türkçe karakterler tertemiz!)
           localStorage.setItem("userRole", role);
           localStorage.setItem("userName", userName);
           localStorage.setItem("userImage", userImage);
@@ -46,7 +62,8 @@ function LoginPage({ onLogin }) {
           console.error("Token parçalanamadı.");
           localStorage.setItem("userRole", "Patient");
         }
-        // app jsx e giriş başarılı bilgisini yolluyoruz
+
+        // app jsx'e giriş başarılı bilgisini yolluyoruz
         if (onLogin) onLogin();
       }
     } catch (error) {
