@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+// PDF Motoru Yüklendi!
+import jsPDF from "jspdf";
+import "jspdf-autotable";
 
 const PatientPanel = () => {
   const navigate = useNavigate();
@@ -20,7 +23,6 @@ const PatientPanel = () => {
           return;
         }
 
-        // DİREKT C#'A "BEN KİMİM?" DİYE SORUYORUZ
         const response = await axios.get(
           "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/myprofile",
           {
@@ -48,6 +50,78 @@ const PatientPanel = () => {
     fetchMyHealthRecords();
   }, []);
 
+  // --- EFSANE PDF ÜRETİCİ FONKSİYONU ---
+  const generatePDF = () => {
+    if (!patientData) return;
+
+    const doc = new jsPDF();
+
+    // 1. Kurumsal Başlık
+    doc.setFontSize(22);
+    doc.setTextColor(13, 110, 253);
+    doc.text("Tekturk Saglik Sistemleri", 105, 20, { align: "center" });
+
+    doc.setFontSize(14);
+    doc.setTextColor(0, 0, 0);
+    doc.text("Resmi Tibbi Rapor", 105, 30, { align: "center" });
+
+    // 2. Hasta Kimlik Bilgileri
+    doc.setFontSize(12);
+    doc.text(`Hasta Adi Soyadi: ${patientData.fullName}`, 14, 45);
+    doc.text(`TC Kimlik No: ${patientData.identityNumber}`, 14, 52);
+    doc.text(`Rapor Tarihi: ${new Date().toLocaleDateString("tr-TR")}`, 14, 59);
+
+    // 3. Tanılar Tablosu
+    doc.setFontSize(14);
+    doc.setTextColor(220, 53, 69);
+    doc.text("Teshis ve Tanilar", 14, 75);
+
+    const diagnosesData =
+      patientData.diagnoses?.length > 0
+        ? patientData.diagnoses.map((d) => [
+            d.name,
+            new Date(d.createdDate).toLocaleDateString("tr-TR"),
+          ])
+        : [["Kayitli tani bulunmamaktadir.", ""]];
+
+    doc.autoTable({
+      startY: 80,
+      head: [["Tani Adi", "Koyulma Tarihi"]],
+      body: diagnosesData,
+      theme: "grid",
+      headStyles: { fillColor: [220, 53, 69] },
+    });
+
+    // 4. Reçeteler Tablosu
+    let finalY = doc.lastAutoTable.finalY || 80;
+
+    doc.setFontSize(14);
+    doc.setTextColor(13, 110, 253);
+    doc.text("E-Receteler", 14, finalY + 15);
+
+    const prescriptionData =
+      patientData.prescriptions?.length > 0
+        ? patientData.prescriptions.map((p) => [
+            p.medicationName,
+            p.dosage,
+            p.instructions,
+          ])
+        : [["Kayitli recete bulunmamaktadir.", "", ""]];
+
+    doc.autoTable({
+      startY: finalY + 20,
+      head: [["Ilac Adi", "Doz Bilgisi", "Kullanim Talimati"]],
+      body: prescriptionData,
+      theme: "grid",
+      headStyles: { fillColor: [13, 110, 253] },
+    });
+
+    // 5. İndirme Tetikleyicisi
+    const fileName = `${patientData.fullName.replace(/\s+/g, "_")}_Tibbi_Rapor.pdf`;
+    doc.save(fileName);
+  };
+  // -------------------------------------
+
   if (loading) {
     return (
       <div className="text-center mt-5">
@@ -73,7 +147,6 @@ const PatientPanel = () => {
 
   return (
     <div className="container-fluid py-2">
-      {/* KARŞILAMA VE PROFİL KARTI */}
       <div
         className="card border-0 shadow-sm mb-4 bg-primary text-white"
         style={{
@@ -96,7 +169,6 @@ const PatientPanel = () => {
       </div>
 
       <div className="row g-4">
-        {/* SOL KOLON: AKTİF RANDEVULAR */}
         <div className="col-lg-4">
           <div
             className="card border-0 shadow-sm h-100"
@@ -151,10 +223,8 @@ const PatientPanel = () => {
           </div>
         </div>
 
-        {/* SAĞ KOLON: SAĞLIK VERİLERİ (AŞILAR, TANILAR, REÇETELER) */}
         <div className="col-lg-8">
           <div className="row g-4 mb-4">
-            {/* TANILAR */}
             <div className="col-md-6">
               <div
                 className="card border-0 shadow-sm h-100 bg-light"
@@ -189,7 +259,6 @@ const PatientPanel = () => {
               </div>
             </div>
 
-            {/* REÇETELER */}
             <div className="col-md-6">
               <div
                 className="card border-0 shadow-sm h-100 bg-light"
@@ -231,7 +300,6 @@ const PatientPanel = () => {
             </div>
           </div>
 
-          {/* AŞI KARTI VE RAPORLAR YANYANA */}
           <div className="row g-4">
             <div className="col-md-7">
               <div
@@ -291,7 +359,7 @@ const PatientPanel = () => {
               </div>
             </div>
 
-            {/* RAPORLAR BÖLÜMÜ (Yeni Eklenen Modül Hazırlığı) */}
+            {/* RAPORLAR BÖLÜMÜ - ARTIK PDF İNDİRİYOR! */}
             <div className="col-md-5">
               <div
                 className="card border-0 shadow-sm h-100 bg-dark text-white"
@@ -305,10 +373,10 @@ const PatientPanel = () => {
                     indirebilirsiniz.
                   </p>
                   <button
-                    className="btn btn-light fw-bold text-dark shadow w-100"
-                    disabled
+                    onClick={generatePDF}
+                    className="btn btn-danger fw-bold text-white shadow w-100"
                   >
-                    Raporlarım (Yakında)
+                    📥 PDF Olarak İndir
                   </button>
                 </div>
               </div>

@@ -1,7 +1,6 @@
 import { NavLink } from "react-router-dom";
 
 const Sidebar = ({ onLogout }) => {
-  // Rolü her renderda taze çekmek için component içine aldık
   const userRole = localStorage.getItem("userRole");
 
   return (
@@ -13,8 +12,10 @@ const Sidebar = ({ onLogout }) => {
         Tektürk Sağlık
       </h4>
 
-      <nav className="nav flex-column mb-auto gap-2">
-        {/* YENİ EKLENDİ: SADECE ADMİN GÖRÜR: Dashboard */}
+      <nav
+        className="nav flex-column gap-2 flex-grow-1 overflow-y-auto pe-2"
+        style={{ overflowX: "hidden" }}
+      >
         {userRole === "Admin" && (
           <NavLink
             to="/dashboard"
@@ -26,7 +27,6 @@ const Sidebar = ({ onLogout }) => {
           </NavLink>
         )}
 
-        {/* 1. SADECE ADMİN GÖRÜR: Poliklinik Yönetimi */}
         {userRole === "Admin" && (
           <NavLink
             to="/departments"
@@ -38,7 +38,6 @@ const Sidebar = ({ onLogout }) => {
           </NavLink>
         )}
 
-        {/* 2. SADECE ADMİN GÖRÜR: Doktor Ekleme/Listeleme */}
         {userRole === "Admin" && (
           <NavLink
             to="/doctors"
@@ -50,7 +49,6 @@ const Sidebar = ({ onLogout }) => {
           </NavLink>
         )}
 
-        {/* 3. ADMİN VE DOKTOR ORTAK GÖRÜR: Hasta Listesi ve Kartları */}
         {(userRole === "Admin" || userRole === "Doctor") && (
           <NavLink
             to="/patients"
@@ -62,7 +60,6 @@ const Sidebar = ({ onLogout }) => {
           </NavLink>
         )}
 
-        {/* 4. SADECE HASTA GÖRÜR: Randevu Alma ve Raporlar Butonu */}
         {userRole === "Patient" && (
           <>
             <NavLink
@@ -85,12 +82,18 @@ const Sidebar = ({ onLogout }) => {
         )}
       </nav>
 
-      {/* Alt Kısım: Kullanıcı Bilgisi ve Çıkış */}
-      <div className="mt-auto border-top pt-3">
-        <div className="small text-muted mb-2 text-center">
-          Yetki: <span className="text-light fw-bold">{userRole}</span>
+      {/* İŞTE KUSURSUZ SİMETRİ BURADA! */}
+      <div className="mt-3 border-top pt-3">
+        <div className="d-flex justify-content-between align-items-center mb-3 px-1">
+          <span className="small text-muted fw-bold">Yetki:</span>
+          <span className="badge bg-secondary text-white px-3 py-2 shadow-sm">
+            {userRole}
+          </span>
         </div>
-        <button className="btn btn-outline-danger w-100" onClick={onLogout}>
+        <button
+          className="btn btn-outline-danger w-100 fw-bold shadow-sm"
+          onClick={onLogout}
+        >
           Güvenli Çıkış
         </button>
       </div>
