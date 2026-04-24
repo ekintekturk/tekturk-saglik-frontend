@@ -7,10 +7,9 @@ const PatientsPage = () => {
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
 
-  // --- YENİ: DÜZENLEME (UPDATE) STATE'LERİ ---
+  // --- DÜZENLEME (UPDATE) STATE'LERİ ---
   const [showEditModal, setShowEditModal] = useState(false);
   const [editFormData, setEditFormData] = useState(null);
-  // -------------------------------------------
 
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [activeTab, setActiveTab] = useState("overview");
@@ -146,12 +145,10 @@ const PatientsPage = () => {
     }
   };
 
-  // --- YENİ: DÜZENLEME İŞLEMLERİ ---
   const handleOpenEditModal = (patient, e) => {
-    e.stopPropagation(); // Satıra tıklamayı engeller (Hasta kartı açılmasın diye)
+    e.stopPropagation();
     setEditFormData({
       ...patient,
-      // Date inputu yyyy-MM-dd formatı ister, o yüzden C#'tan gelen tarihi kırpıyoruz
       dateOfBirth: patient.dateOfBirth ? patient.dateOfBirth.split("T")[0] : "",
     });
     setShowEditModal(true);
@@ -169,13 +166,12 @@ const PatientsPage = () => {
       if (response.data.success) {
         alert("Hasta bilgileri başarıyla güncellendi!");
         setShowEditModal(false);
-        fetchData(); // Listeyi tazele ki yeni isim görünsün!
+        fetchData();
       }
     } catch (error) {
       alert("Güncelleme başarısız oldu!");
     }
   };
-  // ---------------------------------
 
   const handleSaveExamination = async () => {
     if (!examForm.doctorId) {
@@ -418,7 +414,6 @@ const PatientsPage = () => {
                       {pat.fullName} {badge}
                     </td>
                     <td className="text-end">
-                      {/* DÜZENLE BUTONU EKLENDİ */}
                       <button
                         className="btn btn-sm btn-outline-primary fw-bold bg-white me-2 shadow-sm"
                         onClick={(e) => handleOpenEditModal(pat, e)}
@@ -443,7 +438,7 @@ const PatientsPage = () => {
         </div>
       )}
 
-      {/* YENİ: DÜZENLEME (UPDATE) MODALI */}
+      {/* DÜZENLEME (UPDATE) MODALI */}
       {showEditModal && editFormData && (
         <div
           className="modal fade show d-block"
@@ -540,7 +535,7 @@ const PatientsPage = () => {
         </div>
       )}
 
-      {/* DEV MODAL - HASTA KARTI (Aynı Kaldı, Sadece Aşağıya İtildi) */}
+      {/* DEV MODAL - HASTA KARTI */}
       {selectedPatient && (
         <div
           className="modal fade show d-block"
@@ -552,7 +547,15 @@ const PatientsPage = () => {
               style={{ borderRadius: "15px", overflow: "hidden" }}
             >
               <div
-                className={`modal-header text-white p-4 ${activeTab === "exam" ? "bg-danger" : activeTab === "vaccine" ? "bg-success" : "bg-primary"}`}
+                className={`modal-header text-white p-4 ${
+                  activeTab === "exam"
+                    ? "bg-danger"
+                    : activeTab === "vaccine"
+                      ? "bg-success"
+                      : activeTab === "profile"
+                        ? "bg-info text-dark"
+                        : "bg-primary"
+                }`}
               >
                 <div>
                   <h4 className="modal-title fw-bold mb-1">
@@ -560,16 +563,20 @@ const PatientsPage = () => {
                       ? "Aktif Muayene: "
                       : activeTab === "vaccine"
                         ? "Aşı Uygulaması: "
-                        : "Hasta Dosyası: "}
+                        : activeTab === "profile"
+                          ? "Kişisel Veriler: "
+                          : "Hasta Dosyası: "}
                     {selectedPatient.fullName}
                   </h4>
-                  <span className="badge bg-light text-dark">
+                  <span
+                    className={`badge ${activeTab === "profile" ? "bg-dark" : "bg-light text-dark"}`}
+                  >
                     TC: {selectedPatient.identityNumber}
                   </span>
                 </div>
                 <button
                   type="button"
-                  className="btn-close btn-close-white"
+                  className={`btn-close ${activeTab === "profile" ? "" : "btn-close-white"}`}
                   onClick={() => setSelectedPatient(null)}
                 ></button>
               </div>
@@ -600,6 +607,15 @@ const PatientsPage = () => {
                       💉 Aşı Uygula
                     </button>
                   </li>
+                  {/* YENİ EKLENEN PROFİL SEKMESİ */}
+                  <li className="nav-item">
+                    <button
+                      className={`nav-link fw-bold border-0 ${activeTab === "profile" ? "active text-info border-bottom border-info border-3" : "text-muted"}`}
+                      onClick={() => setActiveTab("profile")}
+                    >
+                      👤 Hasta Profili
+                    </button>
+                  </li>
                 </ul>
               </div>
 
@@ -607,6 +623,63 @@ const PatientsPage = () => {
                 className="modal-body p-4 bg-light"
                 style={{ minHeight: "400px" }}
               >
+                {/* --- PROFİL SEKMESİ İÇERİĞİ --- */}
+                {activeTab === "profile" && (
+                  <div className="row justify-content-center">
+                    <div className="col-md-8">
+                      <div
+                        className="card border-0 shadow-sm"
+                        style={{ borderRadius: "15px" }}
+                      >
+                        <div className="card-body p-5 text-center">
+                          <div className="display-1 mb-3">👤</div>
+                          <h3 className="fw-bold text-dark">
+                            {selectedPatient.fullName}
+                          </h3>
+                          <p className="text-muted mb-4">
+                            {selectedPatient.email ||
+                              "E-posta bilgisi kayıtlı değil"}
+                          </p>
+
+                          <ul className="list-group list-group-flush text-start shadow-sm rounded border">
+                            <li className="list-group-item d-flex justify-content-between align-items-center p-3">
+                              <span className="fw-bold text-secondary">
+                                TC Kimlik No:
+                              </span>
+                              <span className="text-dark fw-medium fs-5">
+                                {selectedPatient.identityNumber}
+                              </span>
+                            </li>
+                            <li className="list-group-item d-flex justify-content-between align-items-center p-3">
+                              <span className="fw-bold text-secondary">
+                                Doğum Tarihi:
+                              </span>
+                              <span className="text-dark fw-medium fs-5">
+                                {selectedPatient.dateOfBirth
+                                  ? new Date(
+                                      selectedPatient.dateOfBirth,
+                                    ).toLocaleDateString("tr-TR")
+                                  : "Belirtilmemiş"}
+                              </span>
+                            </li>
+                            <li className="list-group-item d-flex justify-content-between align-items-center p-3">
+                              <span className="fw-bold text-secondary">
+                                Güncel Yaş:
+                              </span>
+                              <span className="badge bg-info text-dark rounded-pill fs-6 px-3 py-2">
+                                {calculateAge(selectedPatient.dateOfBirth) !==
+                                null
+                                  ? `${calculateAge(selectedPatient.dateOfBirth)} Yaşında`
+                                  : "Hesaplanamadı"}
+                              </span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {activeTab === "overview" && (
                   <div className="row g-4">
                     <div className="col-md-4">
