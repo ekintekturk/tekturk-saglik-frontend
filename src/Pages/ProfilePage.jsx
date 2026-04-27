@@ -40,16 +40,14 @@ const ProfilePage = () => {
         newPassword: newPassword,
       };
 
-      /* C# Tarafı hazır olduğunda bu satırın yorumunu kaldırıp bağlayabilirsin:
       const response = await axios.post(
         "https://d1ah2s77tmg9lu.cloudfront.net/api/Auth/updateprofile",
         payload,
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${token}` } },
       );
-      if(response.data.success) {
-         alert("Profil başarıyla güncellendi!");
+      if (response.data.success) {
+        alert("Profil başarıyla güncellendi!");
       }
-      */
 
       // Şimdilik sadece başarılı olmuş gibi gösteriyoruz
       setTimeout(() => {
