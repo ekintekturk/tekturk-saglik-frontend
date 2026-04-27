@@ -15,6 +15,7 @@ import PatientsPage from "./Pages/PatientsPage";
 import AppointmentPage from "./Pages/AppointmentPage";
 import PatientPanel from "./components/PatientPanel";
 import DashboardPage from "./Pages/DashboardPage";
+import ProfilePage from "./Pages/ProfilePage";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
@@ -170,6 +171,16 @@ function App() {
                   element={
                     <ProtectedRoute allowedRoles={["Patient"]}>
                       <AppointmentPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute
+                      allowedRoles={["Admin", "Doctor", "Patient"]}
+                    >
+                      <ProfilePage />
                     </ProtectedRoute>
                   }
                 />

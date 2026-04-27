@@ -80,6 +80,16 @@ const Sidebar = ({ onLogout }) => {
             </NavLink>
           </>
         )}
+
+        {/* İŞTE BURASI! HERKESİN GÖRECEĞİ ORTAK PROFİL LİNKİ */}
+        <NavLink
+          to="/profile"
+          className={({ isActive }) =>
+            `nav-link text-white rounded mt-4 ${isActive ? "bg-primary fw-bold" : "bg-secondary bg-opacity-25"}`
+          }
+        >
+          ⚙️ Profil ve Ayarlar
+        </NavLink>
       </nav>
 
       {/* İŞTE KUSURSUZ SİMETRİ BURADA! */}
