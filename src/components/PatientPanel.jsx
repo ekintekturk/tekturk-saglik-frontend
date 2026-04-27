@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 // PDF Motoru Yüklendi!
 import jsPDF from "jspdf";
-import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 
 const PatientPanel = () => {
   const navigate = useNavigate();
@@ -51,6 +51,7 @@ const PatientPanel = () => {
   }, []);
 
   // --- EFSANE PDF ÜRETİCİ FONKSİYONU ---
+  // --- EFSANE PDF ÜRETİCİ FONKSİYONU ---
   const generatePDF = () => {
     if (!patientData) return;
 
@@ -84,7 +85,8 @@ const PatientPanel = () => {
           ])
         : [["Kayitli tani bulunmamaktadir.", ""]];
 
-    doc.autoTable({
+    // DEĞİŞİKLİK BURADA: doc.autoTable yerine autoTable(doc, {...}) kullanıyoruz
+    autoTable(doc, {
       startY: 80,
       head: [["Tani Adi", "Koyulma Tarihi"]],
       body: diagnosesData,
@@ -108,7 +110,8 @@ const PatientPanel = () => {
           ])
         : [["Kayitli recete bulunmamaktadir.", "", ""]];
 
-    doc.autoTable({
+    // DEĞİŞİKLİK BURADA DA VAR
+    autoTable(doc, {
       startY: finalY + 20,
       head: [["Ilac Adi", "Doz Bilgisi", "Kullanim Talimati"]],
       body: prescriptionData,
