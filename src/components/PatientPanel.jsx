@@ -52,12 +52,31 @@ const PatientPanel = () => {
 
   // --- EFSANE PDF ÜRETİCİ FONKSİYONU ---
   // --- EFSANE PDF ÜRETİCİ FONKSİYONU ---
+  // --- EFSANE VE KUSURSUZ PDF ÜRETİCİ FONKSİYONU ---
   const generatePDF = () => {
     if (!patientData) return;
 
+    // 1. Sihirli Türkçe Karakter Çevirici (jsPDF patlamasın diye)
+    const fixTR = (text) => {
+      if (!text) return "";
+      return text
+        .replace(/ğ/g, "g")
+        .replace(/Ğ/g, "G")
+        .replace(/ş/g, "s")
+        .replace(/Ş/g, "S")
+        .replace(/ı/g, "i")
+        .replace(/İ/g, "I")
+        .replace(/ç/g, "c")
+        .replace(/Ç/g, "C")
+        .replace(/ö/g, "o")
+        .replace(/Ö/g, "O")
+        .replace(/ü/g, "u")
+        .replace(/Ü/g, "U");
+    };
+
     const doc = new jsPDF();
 
-    // 1. Kurumsal Başlık
+    // Kurumsal Başlık
     doc.setFontSize(22);
     doc.setTextColor(13, 110, 253);
     doc.text("Tekturk Saglik Sistemleri", 105, 20, { align: "center" });
@@ -66,13 +85,13 @@ const PatientPanel = () => {
     doc.setTextColor(0, 0, 0);
     doc.text("Resmi Tibbi Rapor", 105, 30, { align: "center" });
 
-    // 2. Hasta Kimlik Bilgileri
+    // Hasta Kimlik Bilgileri
     doc.setFontSize(12);
-    doc.text(`Hasta Adi Soyadi: ${patientData.fullName}`, 14, 45);
+    doc.text(`Hasta Adi Soyadi: ${fixTR(patientData.fullName)}`, 14, 45);
     doc.text(`TC Kimlik No: ${patientData.identityNumber}`, 14, 52);
     doc.text(`Rapor Tarihi: ${new Date().toLocaleDateString("tr-TR")}`, 14, 59);
 
-    // 3. Tanılar Tablosu
+    // Tanılar Tablosu
     doc.setFontSize(14);
     doc.setTextColor(220, 53, 69);
     doc.text("Teshis ve Tanilar", 14, 75);
@@ -80,21 +99,22 @@ const PatientPanel = () => {
     const diagnosesData =
       patientData.diagnoses?.length > 0
         ? patientData.diagnoses.map((d) => [
-            d.name,
+            fixTR(d.name),
             new Date(d.createdDate).toLocaleDateString("tr-TR"),
           ])
         : [["Kayitli tani bulunmamaktadir.", ""]];
 
-    // DEĞİŞİKLİK BURADA: doc.autoTable yerine autoTable(doc, {...}) kullanıyoruz
     autoTable(doc, {
       startY: 80,
       head: [["Tani Adi", "Koyulma Tarihi"]],
       body: diagnosesData,
       theme: "grid",
       headStyles: { fillColor: [220, 53, 69] },
+      styles: { overflow: "linebreak" }, // TAŞMA ENGELLEYİCİ: Uzun yazıyı alt satıra atar!
+      columnStyles: { 0: { cellWidth: 130 } }, // İlk sütunu geniş tutar
     });
 
-    // 4. Reçeteler Tablosu
+    // Reçeteler Tablosu
     let finalY = doc.lastAutoTable.finalY || 80;
 
     doc.setFontSize(14);
@@ -104,23 +124,23 @@ const PatientPanel = () => {
     const prescriptionData =
       patientData.prescriptions?.length > 0
         ? patientData.prescriptions.map((p) => [
-            p.medicationName,
-            p.dosage,
-            p.instructions,
+            fixTR(p.medicationName),
+            fixTR(p.dosage),
+            fixTR(p.instructions),
           ])
         : [["Kayitli recete bulunmamaktadir.", "", ""]];
 
-    // DEĞİŞİKLİK BURADA DA VAR
     autoTable(doc, {
       startY: finalY + 20,
       head: [["Ilac Adi", "Doz Bilgisi", "Kullanim Talimati"]],
       body: prescriptionData,
       theme: "grid",
       headStyles: { fillColor: [13, 110, 253] },
+      styles: { overflow: "linebreak" }, // TAŞMA ENGELLEYİCİ
     });
 
-    // 5. İndirme Tetikleyicisi
-    const fileName = `${patientData.fullName.replace(/\s+/g, "_")}_Tibbi_Rapor.pdf`;
+    // İndirme Tetikleyicisi
+    const fileName = `${fixTR(patientData.fullName).replace(/\s+/g, "_")}_Tibbi_Rapor.pdf`;
     doc.save(fileName);
   };
   // -------------------------------------
