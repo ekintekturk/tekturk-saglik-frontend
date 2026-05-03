@@ -3,10 +3,20 @@ import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function LoginPage({ onLogin }) {
-  const [email, setEmail] = useState("demo@tekturk.com");
-  const [password, setPassword] = useState("demo123!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
+
+  // --- CV İNCELEYENLER İÇİN OTOMATİK DOLDURMA FONKSİYONU ---
+  const handleDemoFill = (demoEmail, demoPassword) => {
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setMessage({
+      type: "success",
+      text: "Demo bilgileri dolduruldu. 'Giriş Yap' butonuna tıklayabilirsiniz.",
+    });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -92,13 +102,13 @@ function LoginPage({ onLogin }) {
       <div
         className="card shadow-lg border-0"
         style={{
-          width: "400px",
-          backgroundColor: "rgba(255, 255, 255, 0.85)",
+          width: "420px",
+          backgroundColor: "rgba(255, 255, 255, 0.90)",
           backdropFilter: "blur(10px)",
           borderRadius: "15px",
         }}
       >
-        <div className="card-body p-4">
+        <div className="card-body p-4 p-md-5">
           <div className="text-center mb-4">
             <h2 className="card-title text-center text-primary fw-bold">
               Tektürk Sağlık
@@ -107,7 +117,10 @@ function LoginPage({ onLogin }) {
           </div>
 
           {message && (
-            <div className={`alert alert-${message.type} py-2`} role="alert">
+            <div
+              className={`alert alert-${message.type} py-2 small`}
+              role="alert"
+            >
               {message.text}
             </div>
           )}
@@ -133,16 +146,52 @@ function LoginPage({ onLogin }) {
                 required
               />
             </div>
-            <div className="d-grid gap-2">
+            <div className="d-grid gap-2 mb-4">
               <button
-                className="btn btn-primary fw-bold"
+                className="btn btn-primary fw-bold shadow-sm"
                 type="submit"
                 disabled={loading}
               >
-                {loading ? "Giriş Yapılıyor..." : "Giriş Yap"}
+                {loading ? "Giriş Yapılıyor..." : "Sisteme Giriş Yap"}
               </button>
             </div>
           </form>
+
+          {/* İŞTE CV İNCELEYENLER İÇİN DEMO HESAPLAR MODÜLÜ */}
+          <div className="border-top pt-4 text-center">
+            <p className="small text-muted fw-bold mb-3">
+              Portfolyo İncelemesi İçin Hızlı Giriş
+            </p>
+            <div className="d-flex justify-content-center gap-2">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-danger fw-bold"
+                onClick={() => handleDemoFill("admin@tekturk.com", "Admin123!")}
+              >
+                👑 Admin
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-success fw-bold"
+                onClick={() =>
+                  handleDemoFill("doktor@tekturk.com", "Doktor123!")
+                }
+              >
+                👨‍⚕️ Doktor
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-info fw-bold"
+                onClick={() => handleDemoFill("hasta@tekturk.com", "Hasta123!")}
+              >
+                🤒 Hasta
+              </button>
+            </div>
+            <p className="text-muted mt-3 mb-0" style={{ fontSize: "0.75rem" }}>
+              Test etmek istediğiniz role tıklayarak bilgileri otomatik
+              doldurabilirsiniz.
+            </p>
+          </div>
         </div>
       </div>
     </div>
