@@ -36,9 +36,13 @@ function LoginPage({ onLogin }) {
         const token = response.data.data;
         localStorage.setItem("token", token);
 
+        // --- PORTFOLYO ZIRHI İÇİN EKLENEN SATIR ---
+        // Giriş yapan kişinin mailini kaydediyoruz ki şifre değiştirme sayfasında kim olduğunu bilelim!
+        localStorage.setItem("userEmail", email);
+        // -----------------------------------------
+
         try {
           // --- İŞTE TÜRKÇE KARAKTER ZIRHI BURADA! ---
-          // atob yerine UTF-8 destekli, özel token çözücü algoritma:
           const base64Url = token.split(".")[1];
           const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
           const jsonPayload = decodeURIComponent(
@@ -64,7 +68,6 @@ function LoginPage({ onLogin }) {
             payload["ProfileImageUrl"] ||
             "https://ui-avatars.com/api/?name=User";
 
-          // Hepsini cebimize koyuyoruz (Artık Türkçe karakterler tertemiz!)
           localStorage.setItem("userRole", role);
           localStorage.setItem("userName", userName);
           localStorage.setItem("userImage", userImage);
@@ -90,7 +93,7 @@ function LoginPage({ onLogin }) {
   return (
     <div
       style={{
-        backgroundImage: "url('/back.jpg')", // PUBLIC KLASÖRÜNDEKİ RESİM YOLU
+        backgroundImage: "url('/back.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         minHeight: "100vh",

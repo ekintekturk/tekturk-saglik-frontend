@@ -17,12 +17,32 @@ const ProfilePage = () => {
     setUserName(localStorage.getItem("userName") || "Kullanıcı");
     setUserRole(localStorage.getItem("userRole") || "Bilinmiyor");
 
-    // Not: Normalde email de token'dan veya API'den gelir, şimdilik placeholder koyuyoruz.
-    setUserEmail("kullanici@tekturk.com");
+    // Login'de kaydettiğimiz gerçek maili çekiyoruz (yoksa varsayılan)
+    setUserEmail(localStorage.getItem("userEmail") || "kullanici@tekturk.com");
   }, []);
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault();
+
+    // --- 🛡️ PORTFOLYO ZIRHI BAŞLANGICI 🛡️ ---
+    const loggedInEmail = localStorage.getItem("userEmail");
+    const isDemoAccount = [
+      "admin@tekturk.com",
+      "doktor@tekturk.com",
+      "hasta@tekturk.com",
+    ].includes(loggedInEmail);
+
+    if (isDemoAccount) {
+      alert(
+        "🛡️ Portfolyo Güvenliği: Demo hesapların e-posta veya şifre bilgileri değiştirilemez!",
+      );
+      // Şifre kutularını temizleyip adamı geri gönderiyoruz
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      return; // İşlemi anında durdur! Aşağıdaki API kodlarına inmesine izin verme.
+    }
+    // ------------------------------------------
 
     if (newPassword && newPassword !== confirmPassword) {
       alert("Yeni şifreler birbiriyle uyuşmuyor!");
@@ -33,7 +53,6 @@ const ProfilePage = () => {
     try {
       const token = localStorage.getItem("token");
 
-      // NOT: Bu C# endpoint'ini backend'e göre güncelleyebilirsin
       const payload = {
         email: userEmail,
         currentPassword: currentPassword,
@@ -45,21 +64,17 @@ const ProfilePage = () => {
         payload,
         { headers: { Authorization: `Bearer ${token}` } },
       );
+
       if (response.data.success) {
         alert("Profil başarıyla güncellendi!");
-      }
-
-      // Şimdilik sadece başarılı olmuş gibi gösteriyoruz
-      setTimeout(() => {
-        alert("Profil bilgileriniz başarıyla güncellendi!");
         setCurrentPassword("");
         setNewPassword("");
         setConfirmPassword("");
-        setLoading(false);
-      }, 1000);
+      }
     } catch (error) {
       console.error("Profil güncellenirken hata:", error);
       alert("Güncelleme başarısız oldu. Lütfen mevcut şifrenizi kontrol edin.");
+    } finally {
       setLoading(false);
     }
   };
