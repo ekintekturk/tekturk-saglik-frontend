@@ -14,7 +14,7 @@ const DepartmentsPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Departments/getall",
+        "/api/Departments/getall",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -41,7 +41,7 @@ const DepartmentsPage = () => {
       const token = localStorage.getItem("token");
 
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Departments/add",
+        "/api/Departments/add",
         { name: name }, // HATA 1 DÜZELTİLDİ: Buraya virgül eklendi!
         { headers: { Authorization: `Bearer ${token}` } },
       );

@@ -43,11 +43,11 @@ const AppointmentPage = () => {
       try {
         const token = localStorage.getItem("token");
         const depRes = await axios.get(
-          "https://d1ah2s77tmg9lu.cloudfront.net/api/Departments/getall",
+          "/api/Departments/getall",
           { headers: { Authorization: `Bearer ${token}` } },
         );
         const docRes = await axios.get(
-          "https://d1ah2s77tmg9lu.cloudfront.net/api/Doctors/getall",
+          "/api/Doctors/getall",
           { headers: { Authorization: `Bearer ${token}` } },
         );
 
@@ -135,7 +135,7 @@ const AppointmentPage = () => {
       };
 
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Appointments/add",
+        "/api/Appointments/add",
         appointmentPayload,
         {
           headers: { Authorization: `Bearer ${token}` },

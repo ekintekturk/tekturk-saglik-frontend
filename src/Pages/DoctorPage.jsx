@@ -27,14 +27,14 @@ const DoctorPage = () => {
 
       // 1. Doktorları Çek
       const docRes = await axios.get(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Doctors/getall",
+        "/api/Doctors/getall",
         headers,
       );
       if (docRes.data.success) setDoctors(docRes.data.data);
 
       // 2. Poliklinikleri Çek
       const depRes = await axios.get(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Departments/getall",
+        "/api/Departments/getall",
         headers,
       );
       if (depRes.data.success && depRes.data.data.length > 0) {
@@ -62,7 +62,7 @@ const DoctorPage = () => {
       const token = localStorage.getItem("token");
       // DİKKAT: Artık 'add' ucuna değil, yeni yazdığımız 'register' ucuna gidiyoruz!
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Doctors/register",
+        "/api/Doctors/register",
         formData,
         {
           headers: { Authorization: `Bearer ${token}` },

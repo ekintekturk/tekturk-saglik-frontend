@@ -24,7 +24,7 @@ const PatientPanel = () => {
         }
 
         const response = await axios.get(
-          "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/myprofile",
+          "/api/Patients/myprofile",
           {
             headers: { Authorization: `Bearer ${token}` },
           },

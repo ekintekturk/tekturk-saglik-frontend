@@ -1,0 +1,26 @@
+name: Canliya Deploy (Frontend)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions sekmesinden elle de tetiklenebilsin
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sunucuda kodu cek ve web konteynerini yeniden derle
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: 187.77.178.25
+          username: root
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          command_timeout: 15m
+          script: |
+            set -e
+            cd /opt/tekturk/frontend
+            git pull
+            cd /opt/tekturk
+            docker compose build web
+            docker compose up -d web
+            docker compose ps

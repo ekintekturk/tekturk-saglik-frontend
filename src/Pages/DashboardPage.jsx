@@ -10,7 +10,7 @@ const DashboardPage = () => {
       try {
         const token = localStorage.getItem("token");
         const response = await axios.get(
-          "https://d1ah2s77tmg9lu.cloudfront.net/api/Dashboard/getstats",
+          "/api/Dashboard/getstats",
           { headers: { Authorization: `Bearer ${token}` } },
         );
         if (response.data.success) {

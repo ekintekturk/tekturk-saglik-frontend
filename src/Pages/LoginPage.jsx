@@ -25,7 +25,7 @@ function LoginPage({ onLogin }) {
 
     try {
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Auth/login",
+        "/api/Auth/login",
         {
           email: email,
           password: password,

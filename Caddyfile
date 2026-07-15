@@ -1,0 +1,29 @@
+{
+	email ekintekturk@gmail.com
+}
+
+tekturksaglik.com, www.tekturksaglik.com {
+	# /api ile baslayan her istek .NET konteynerine gider
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	# Geri kalan her sey React uygulamasi (SPA route'lari icin index.html'e dusulur)
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# IP ile dogrudan erisim de calissin (test icin)
+http://187.77.178.25 {
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -60,7 +60,7 @@ const ProfilePage = () => {
       };
 
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Auth/updateprofile",
+        "/api/Auth/updateprofile",
         payload,
         { headers: { Authorization: `Bearer ${token}` } },
       );

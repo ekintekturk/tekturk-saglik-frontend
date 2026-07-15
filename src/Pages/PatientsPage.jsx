@@ -78,13 +78,13 @@ const PatientsPage = () => {
         return;
       }
       const patRes = await axios.get(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/getall",
+        "/api/Patients/getall",
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (patRes.data.success) setPatients(patRes.data.data);
 
       const docRes = await axios.get(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Doctors/getall",
+        "/api/Doctors/getall",
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (docRes.data.success) setDoctors(docRes.data.data);
@@ -103,7 +103,7 @@ const PatientsPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        `https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/getdetailsbyid/${patientId}`,
+        `/api/Patients/getdetailsbyid/${patientId}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (response.data.success) {
@@ -124,7 +124,7 @@ const PatientsPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/register",
+        "/api/Patients/register",
         formData,
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -159,7 +159,7 @@ const PatientsPage = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Patients/update",
+        "/api/Patients/update",
         editFormData,
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -190,7 +190,7 @@ const PatientsPage = () => {
         instructions: examForm.instructions,
       };
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Examinations/complete",
+        "/api/Examinations/complete",
         payload,
         { headers: { Authorization: `Bearer ${token}` } },
       );
@@ -232,7 +232,7 @@ const PatientsPage = () => {
         administeredDate: new Date(vaccineForm.administeredDate).toISOString(),
       };
       const response = await axios.post(
-        "https://d1ah2s77tmg9lu.cloudfront.net/api/Vaccinations/add",
+        "/api/Vaccinations/add",
         payload,
         { headers: { Authorization: `Bearer ${token}` } },
       );
