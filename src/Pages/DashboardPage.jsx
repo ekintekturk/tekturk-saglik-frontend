@@ -32,57 +32,62 @@ const DashboardPage = () => {
       <div className="alert alert-danger text-center">Veri yüklenemedi.</div>
     );
 
-  // Yaş oranlarını yüzdelik hesaplama
+  // Yaş oranlarını yüzdelik hesaplama (hasta yokken tüm barlar 0 kalmalı)
+  const adultPatients =
+    stats.totalPatients - stats.pediatricPatients - stats.seniorPatients;
   const pediatricPercent =
     Math.round((stats.pediatricPatients / stats.totalPatients) * 100) || 0;
   const seniorPercent =
     Math.round((stats.seniorPatients / stats.totalPatients) * 100) || 0;
-  const adultPercent = 100 - pediatricPercent - seniorPercent;
+  const adultPercent =
+    stats.totalPatients > 0 ? 100 - pediatricPercent - seniorPercent : 0;
 
   return (
     <div className="container-fluid py-3">
       {/* ÜST İSTATİSTİK KARTLARI */}
       <div className="row g-4 mb-4">
         <div className="col-md-4">
-          <div
-            className="card border-0 shadow-sm bg-primary text-white h-100"
-            style={{ borderRadius: "15px" }}
-          >
-            <div className="card-body p-4">
-              <h6 className="text-uppercase fw-bold text-white-50">
-                Toplam Kayıtlı Hasta
-              </h6>
-              <h1 className="display-4 fw-bold mb-0">{stats.totalPatients}</h1>
+          <div className="card stat-card shadow-sm h-100">
+            <div className="card-body p-4 d-flex align-items-center gap-3">
+              <div className="icon-chip bg-primary bg-opacity-10 text-primary">
+                <i className="bi bi-people-fill"></i>
+              </div>
+              <div>
+                <div className="text-muted small fw-semibold">
+                  Toplam Kayıtlı Hasta
+                </div>
+                <h2 className="fw-bold mb-0">{stats.totalPatients}</h2>
+              </div>
             </div>
           </div>
         </div>
         <div className="col-md-4">
-          <div
-            className="card border-0 shadow-sm bg-success text-white h-100"
-            style={{ borderRadius: "15px" }}
-          >
-            <div className="card-body p-4">
-              <h6 className="text-uppercase fw-bold text-white-50">
-                Bugünkü Poliklinik Yoğunluğu
-              </h6>
-              <h1 className="display-4 fw-bold mb-0">
-                {stats.todayAppointments}
-              </h1>
+          <div className="card stat-card shadow-sm h-100">
+            <div className="card-body p-4 d-flex align-items-center gap-3">
+              <div className="icon-chip bg-success bg-opacity-10 text-success">
+                <i className="bi bi-activity"></i>
+              </div>
+              <div>
+                <div className="text-muted small fw-semibold">
+                  Bugünkü Poliklinik Yoğunluğu
+                </div>
+                <h2 className="fw-bold mb-0">{stats.todayAppointments}</h2>
+              </div>
             </div>
           </div>
         </div>
         <div className="col-md-4">
-          <div
-            className="card border-0 shadow-sm bg-warning text-dark h-100"
-            style={{ borderRadius: "15px" }}
-          >
-            <div className="card-body p-4">
-              <h6 className="text-uppercase fw-bold text-dark-50">
-                Aktif Randevu Bekleyen
-              </h6>
-              <h1 className="display-4 fw-bold mb-0">
-                {stats.activeAppointments}
-              </h1>
+          <div className="card stat-card shadow-sm h-100">
+            <div className="card-body p-4 d-flex align-items-center gap-3">
+              <div className="icon-chip bg-warning bg-opacity-10 text-warning">
+                <i className="bi bi-calendar2-week"></i>
+              </div>
+              <div>
+                <div className="text-muted small fw-semibold">
+                  Aktif Randevu Bekleyen
+                </div>
+                <h2 className="fw-bold mb-0">{stats.activeAppointments}</h2>
+              </div>
             </div>
           </div>
         </div>
@@ -119,10 +124,7 @@ const DashboardPage = () => {
                 <div className="d-flex justify-content-between mb-1">
                   <span className="fw-bold text-primary">Yetişkin (18-65)</span>
                   <span className="text-muted">
-                    {stats.totalPatients -
-                      stats.pediatricPatients -
-                      stats.seniorPatients}{" "}
-                    Kişi ({adultPercent}%)
+                    {adultPatients} Kişi ({adultPercent}%)
                   </span>
                 </div>
                 <div className="progress" style={{ height: "20px" }}>
@@ -162,7 +164,9 @@ const DashboardPage = () => {
             </div>
             <div className="card-body p-4 d-flex flex-column justify-content-center">
               <div className="d-flex align-items-center mb-4 p-3 bg-light rounded">
-                <div className="display-6 me-4">📝</div>
+                <div className="icon-chip bg-primary bg-opacity-10 text-primary me-3">
+                  <i className="bi bi-file-earmark-medical"></i>
+                </div>
                 <div>
                   <h4 className="fw-bold text-dark mb-0">
                     {stats.totalPrescriptions}
@@ -172,7 +176,9 @@ const DashboardPage = () => {
               </div>
 
               <div className="d-flex align-items-center mb-4 p-3 bg-light rounded">
-                <div className="display-6 me-4">🩺</div>
+                <div className="icon-chip bg-info bg-opacity-10 text-info me-3">
+                  <i className="bi bi-clipboard2-pulse"></i>
+                </div>
                 <div>
                   <h4 className="fw-bold text-dark mb-0">
                     {stats.activeAppointments + stats.todayAppointments}
@@ -184,7 +190,9 @@ const DashboardPage = () => {
               </div>
 
               <div className="d-flex align-items-center p-3 bg-light rounded">
-                <div className="display-6 me-4">✅</div>
+                <div className="icon-chip bg-success bg-opacity-10 text-success me-3">
+                  <i className="bi bi-shield-check"></i>
+                </div>
                 <div>
                   <h4 className="fw-bold text-success mb-0">
                     Aktif ve Sorunsuz

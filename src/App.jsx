@@ -72,7 +72,9 @@ function App() {
         {/* SAĞ İÇERİK ALANI */}
         <div className="d-flex flex-column flex-grow-1 bg-light">
           <header className="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
-            <h5 className="m-0 text-primary fw-bold">Tektürk Health Systems</h5>
+            <h5 className="m-0 text-primary fw-bold">
+              Tektürk Sağlık Sistemi
+            </h5>
             <div className="d-flex align-items-center gap-3">
               <div className="text-end d-none d-sm-block">
                 <div
@@ -80,37 +82,34 @@ function App() {
                   style={{ lineHeight: "1.2" }}
                 >
                   {role === "Admin"
-                    ? "System Admin"
-                    : localStorage.getItem("userName") || "User"}
+                    ? "Sistem Yöneticisi"
+                    : localStorage.getItem("userName") || "Kullanıcı"}
                 </div>
                 <div
                   className="text-muted"
                   style={{ fontSize: "0.8rem", fontWeight: "500" }}
                 >
                   {role === "Doctor"
-                    ? "Doctor Panel"
+                    ? "Doktor Paneli"
                     : role === "Admin"
-                      ? "Management Panel"
-                      : "Patient Portal"}
+                      ? "Yönetim Paneli"
+                      : "Hasta Portalı"}
                 </div>
               </div>
 
-              {/* İŞTE DEĞİŞİKLİK BURADA: Admin ise SA logolu resmi, değilse normal resmi getir! */}
-              <img
-                src={
-                  role === "Admin"
-                    ? "https://ui-avatars.com/api/?name=SA&background=0D6EFD&color=fff"
-                    : localStorage.getItem("userImage") ||
-                      "https://ui-avatars.com/api/?name=User"
-                }
-                alt="Profile"
-                className="rounded-circle border border-primary shadow-sm"
-                style={{ width: "45px", height: "45px", objectFit: "cover" }}
-              />
+              {/* Dis servise bagimli resim yerine bas harflerden yerli avatar */}
+              <div className="avatar-initials">
+                {(role === "Admin"
+                  ? "Sistem Yöneticisi"
+                  : localStorage.getItem("userName") || "K"
+                )
+                  .split(" ")
+                  .map((word) => word[0])
+                  .join("")
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </div>
             </div>
-            <span className="badge bg-success px-3 py-2 text-white shadow-sm">
-              Active Role: {role}
-            </span>
           </header>
 
           <main className="container-fluid p-4 overflow-auto">

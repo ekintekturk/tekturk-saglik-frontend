@@ -120,7 +120,7 @@ const DepartmentsPage = () => {
               className="table table-hover mb-0"
               style={{ overflow: "hidden" }}
             >
-              <thead className="table-primary text-secondary">
+              <thead className="table-light text-secondary">
                 <tr>
                   <th className="ps-4">#</th>
                   <th>Poliklinik Adı</th>

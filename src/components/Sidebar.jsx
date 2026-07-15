@@ -3,108 +3,82 @@ import { NavLink } from "react-router-dom";
 const Sidebar = ({ onLogout }) => {
   const userRole = localStorage.getItem("userRole");
 
+  const roleLabels = {
+    Admin: "Yönetici",
+    Doctor: "Doktor",
+    Patient: "Hasta",
+  };
+
   return (
     <div
-      className="bg-dark text-white p-3 vh-100 d-flex flex-column shadow"
+      className="bg-dark text-white p-3 vh-100 d-flex flex-column"
       style={{ width: "260px" }}
     >
-      <h4 className="border-bottom pb-3 mb-4 text-center text-primary fw-bold">
-        Tektürk Sağlık
-      </h4>
+      {/* MARKA */}
+      <div className="d-flex align-items-center gap-2 border-bottom border-secondary pb-3 mb-4 px-2">
+        <i className="bi bi-heart-pulse-fill text-primary fs-3"></i>
+        <div>
+          <div className="fw-bold fs-5 lh-1">Tektürk Sağlık</div>
+          <small className="text-secondary">Dijital Hastane Sistemi</small>
+        </div>
+      </div>
 
       <nav
-        className="nav flex-column gap-2 flex-grow-1 overflow-y-auto pe-2"
+        className="nav flex-column gap-1 flex-grow-1 overflow-y-auto pe-1"
         style={{ overflowX: "hidden" }}
       >
         {userRole === "Admin" && (
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              `nav-link text-white rounded mb-2 fw-bold ${isActive ? "bg-primary" : "bg-secondary bg-opacity-25"}`
-            }
-          >
-            📊 Dashboard (Özet)
-          </NavLink>
-        )}
-
-        {userRole === "Admin" && (
-          <NavLink
-            to="/departments"
-            className={({ isActive }) =>
-              `nav-link text-white rounded ${isActive ? "bg-primary" : ""}`
-            }
-          >
-            🏢 Poliklinik Yönetimi
-          </NavLink>
-        )}
-
-        {userRole === "Admin" && (
-          <NavLink
-            to="/doctors"
-            className={({ isActive }) =>
-              `nav-link text-white rounded ${isActive ? "bg-primary" : ""}`
-            }
-          >
-            👨‍⚕️ Doktor Yönetimi
-          </NavLink>
+          <>
+            <span className="side-label">Yönetim</span>
+            <NavLink to="/dashboard" className="nav-link side-link">
+              <i className="bi bi-speedometer2"></i> Genel Bakış
+            </NavLink>
+            <NavLink to="/departments" className="nav-link side-link">
+              <i className="bi bi-building"></i> Poliklinik Yönetimi
+            </NavLink>
+            <NavLink to="/doctors" className="nav-link side-link">
+              <i className="bi bi-person-badge"></i> Doktor Yönetimi
+            </NavLink>
+          </>
         )}
 
         {(userRole === "Admin" || userRole === "Doctor") && (
-          <NavLink
-            to="/patients"
-            className={({ isActive }) =>
-              `nav-link text-white rounded ${isActive ? "bg-primary" : ""}`
-            }
-          >
-            🩺 Hasta Kayıtları
+          <NavLink to="/patients" className="nav-link side-link">
+            <i className="bi bi-clipboard2-pulse"></i> Hasta Kayıtları
           </NavLink>
         )}
 
         {userRole === "Patient" && (
           <>
-            <NavLink
-              to="/my-portal"
-              className={({ isActive }) =>
-                `nav-link fw-bold rounded shadow-sm mb-2 ${isActive ? "bg-success text-white" : "text-warning"}`
-              }
-            >
-              📋 Sağlık Portalım (E-Nabız)
+            <span className="side-label">Sağlık İşlemlerim</span>
+            <NavLink to="/my-portal" className="nav-link side-link">
+              <i className="bi bi-heart-pulse"></i> Sağlık Portalım
             </NavLink>
-            <NavLink
-              to="/appointment"
-              className={({ isActive }) =>
-                `nav-link text-dark fw-bold rounded shadow-sm ${isActive ? "bg-info" : "bg-warning"}`
-              }
-            >
-              📅 Randevu Oluştur
+            <NavLink to="/appointment" className="nav-link side-link">
+              <i className="bi bi-calendar-plus"></i> Randevu Oluştur
             </NavLink>
           </>
         )}
 
-        {/* İŞTE BURASI! HERKESİN GÖRECEĞİ ORTAK PROFİL LİNKİ */}
-        <NavLink
-          to="/profile"
-          className={({ isActive }) =>
-            `nav-link text-white rounded mt-4 ${isActive ? "bg-primary fw-bold" : "bg-secondary bg-opacity-25"}`
-          }
-        >
-          ⚙️ Profil ve Ayarlar
+        <span className="side-label mt-4">Hesap</span>
+        <NavLink to="/profile" className="nav-link side-link">
+          <i className="bi bi-gear"></i> Profil ve Ayarlar
         </NavLink>
       </nav>
 
-      {/* İŞTE KUSURSUZ SİMETRİ BURADA! */}
-      <div className="mt-3 border-top pt-3">
+      {/* ALT BLOK */}
+      <div className="mt-3 border-top border-secondary pt-3">
         <div className="d-flex justify-content-between align-items-center mb-3 px-1">
-          <span className="small text-muted fw-bold">Yetki:</span>
-          <span className="badge bg-secondary text-white px-3 py-2 shadow-sm">
-            {userRole}
+          <span className="small text-secondary">Oturum</span>
+          <span className="badge text-bg-secondary px-3 py-2">
+            {roleLabels[userRole] || userRole}
           </span>
         </div>
         <button
-          className="btn btn-outline-danger w-100 fw-bold shadow-sm"
+          className="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2"
           onClick={onLogout}
         >
-          Güvenli Çıkış
+          <i className="bi bi-box-arrow-right"></i> Güvenli Çıkış
         </button>
       </div>
     </div>

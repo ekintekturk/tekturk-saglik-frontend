@@ -371,7 +371,7 @@ const PatientsPage = () => {
       ) : (
         <div className="table-responsive">
           <table className="table table-hover table-striped bg-white shadow-sm rounded">
-            <thead className="table-dark text-light">
+            <thead className="table-light text-secondary">
               <tr>
                 <th>#</th>
                 <th>TC Kimlik No</th>

@@ -232,7 +232,7 @@ const DoctorPage = () => {
             className="table table-hover bg-white shadow-sm rounded"
             style={{ overflow: "hidden" }}
           >
-            <thead className="table-primary text-secondary">
+            <thead className="table-light text-secondary">
               <tr>
                 <th>#</th>
                 <th>Unvan & Ad Soyad</th>
