@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const ProfilePage = () => {
@@ -33,7 +34,7 @@ const ProfilePage = () => {
     ].includes(loggedInEmail);
 
     if (isDemoAccount) {
-      alert(
+      toast.error(
         "🛡️ Portfolyo Güvenliği: Demo hesapların e-posta veya şifre bilgileri değiştirilemez!",
       );
       // Şifre kutularını temizleyip adamı geri gönderiyoruz
@@ -45,7 +46,7 @@ const ProfilePage = () => {
     // ------------------------------------------
 
     if (newPassword && newPassword !== confirmPassword) {
-      alert("Yeni şifreler birbiriyle uyuşmuyor!");
+      toast.error("Yeni şifreler birbiriyle uyuşmuyor!");
       return;
     }
 
@@ -66,14 +67,14 @@ const ProfilePage = () => {
       );
 
       if (response.data.success) {
-        alert("Profil başarıyla güncellendi!");
+        toast.success("Profil başarıyla güncellendi!");
         setCurrentPassword("");
         setNewPassword("");
         setConfirmPassword("");
       }
     } catch (error) {
       console.error("Profil güncellenirken hata:", error);
-      alert("Güncelleme başarısız oldu. Lütfen mevcut şifrenizi kontrol edin.");
+      toast.error("Güncelleme başarısız oldu. Lütfen mevcut şifrenizi kontrol edin.");
     } finally {
       setLoading(false);
     }

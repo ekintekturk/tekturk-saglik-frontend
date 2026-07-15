@@ -171,7 +171,7 @@ function LoginPage({ onLogin }) {
                 className="btn btn-sm btn-outline-danger fw-bold"
                 onClick={() => handleDemoFill("admin@tekturk.com", "Admin123!")}
               >
-                👑 Admin
+                <i className="bi bi-shield-lock me-1"></i>Admin
               </button>
               <button
                 type="button"
@@ -180,14 +180,14 @@ function LoginPage({ onLogin }) {
                   handleDemoFill("doktor@tekturk.com", "Doktor123!")
                 }
               >
-                👨‍⚕️ Doktor
+                <i className="bi bi-person-badge me-1"></i>Doktor
               </button>
               <button
                 type="button"
                 className="btn btn-sm btn-outline-info fw-bold"
                 onClick={() => handleDemoFill("hasta@tekturk.com", "Hasta123!")}
               >
-                🤒 Hasta
+                <i className="bi bi-person-heart me-1"></i>Hasta
               </button>
             </div>
             <p className="text-muted mt-3 mb-0" style={{ fontSize: "0.75rem" }}>

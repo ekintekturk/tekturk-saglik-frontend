@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const DoctorPage = () => {
@@ -9,6 +10,7 @@ const DoctorPage = () => {
 
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
 
   // İŞTE TERTEMİZ YENİ STATE'İMİZ (Senin mimarine tam uyumlu)
   const [formData, setFormData] = useState({
@@ -70,7 +72,7 @@ const DoctorPage = () => {
       );
 
       if (response.data.success) {
-        alert("Doktor hesabı ve profili başarıyla oluşturuldu!");
+        toast.success("Doktor hesabı ve profili başarıyla oluşturuldu!");
         setShowForm(false);
         fetchData(); // Tabloyu anında yenile
         // Formu sıfırla
@@ -86,12 +88,19 @@ const DoctorPage = () => {
     } catch (error) {
       console.error("Doktor eklenirken hata oluştu:", error);
       // C#'tan gelen gerçek hata mesajını (örn: 'Bu mail kullanılıyor') ekrana basıyoruz
-      alert(
+      toast.error(
         error.response?.data?.message ||
           "Ekleme başarısız! Lütfen bilgileri kontrol edin.",
       );
     }
   };
+
+  // Ada, unvana veya uzmanlik alanina gore anlik filtreleme
+  const filteredDoctors = doctors.filter((doc) =>
+    `${doc.title} ${doc.fullName} ${doc.specialization}`
+      .toLocaleLowerCase("tr")
+      .includes(search.toLocaleLowerCase("tr")),
+  );
 
   return (
     <div>
@@ -227,11 +236,23 @@ const DoctorPage = () => {
           <div className="spinner-border" role="status"></div>
         </div>
       ) : (
-        <div className="table-responsive">
-          <table
-            className="table table-hover bg-white shadow-sm rounded"
-            style={{ overflow: "hidden" }}
-          >
+        <div className="card border-0 shadow-sm">
+          <div className="p-3 border-bottom">
+            <div className="input-group" style={{ maxWidth: "320px" }}>
+              <span className="input-group-text bg-white border-end-0">
+                <i className="bi bi-search text-muted"></i>
+              </span>
+              <input
+                type="text"
+                className="form-control border-start-0"
+                placeholder="Doktor veya uzmanlık ara..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+          </div>
+          <div className="table-responsive">
+            <table className="table table-hover mb-0">
             <thead className="table-light text-secondary">
               <tr>
                 <th>#</th>
@@ -241,7 +262,7 @@ const DoctorPage = () => {
               </tr>
             </thead>
             <tbody>
-              {doctors.map((doc, index) => (
+              {filteredDoctors.map((doc, index) => (
                 <tr key={doc.id} className="align-middle">
                   <td className="fw-bold">{index + 1}</td>
                   {/* FullName Düzeltmesi Burada */}
@@ -256,18 +277,21 @@ const DoctorPage = () => {
                   </td>
                 </tr>
               ))}
-              {doctors.length === 0 && (
+              {filteredDoctors.length === 0 && (
                 <tr>
                   <td
                     colSpan="4"
                     className="text-center py-5 text-muted fw-medium"
                   >
-                    Sistemde kayıtlı doktor bulunmamaktadır.
+                    {search
+                      ? "Aramanızla eşleşen doktor bulunamadı."
+                      : "Sistemde kayıtlı doktor bulunmamaktadır."}
                   </td>
                 </tr>
               )}
             </tbody>
-          </table>
+            </table>
+          </div>
         </div>
       )}
     </div>

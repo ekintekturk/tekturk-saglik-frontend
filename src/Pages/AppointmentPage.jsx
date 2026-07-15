@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const AppointmentPage = () => {
@@ -89,7 +90,7 @@ const AppointmentPage = () => {
 
     // Tarih ve saat (slot) seçilmediyse formu gönderme
     if (!formData.date || !formData.time) {
-      alert("Lütfen randevu tarihi ve saatini (slot) seçiniz!");
+      toast.error("Lütfen randevu tarihi ve saatini (slot) seçiniz!");
       return;
     }
     // --- ZAMAN MAKİNESİ ENGELİ ---
@@ -108,7 +109,7 @@ const AppointmentPage = () => {
       (year === currentYear && month < currentMonth) ||
       (year === currentYear && month === currentMonth && day < currentDay)
     ) {
-      alert(
+      toast.error(
         "Geçmiş bir tarihe randevu alamazsınız! Zaman makinesi henüz icat edilmedi 😅",
       );
       return;
@@ -119,7 +120,7 @@ const AppointmentPage = () => {
       const realPatientId = getPatientIdFromToken();
 
       if (!realPatientId) {
-        alert("Oturum süreniz dolmuş. Lütfen tekrar giriş yapın.");
+        toast.error("Oturum süreniz dolmuş. Lütfen tekrar giriş yapın.");
         return;
       }
 
@@ -143,7 +144,7 @@ const AppointmentPage = () => {
       );
 
       if (response.data.success) {
-        alert(
+        toast.success(
           "Randevunuz sisteme başarıyla işlendi! Doktorunuz sizi bekliyor olacak.",
         );
         setStep(1);
@@ -156,7 +157,7 @@ const AppointmentPage = () => {
         });
       }
     } catch (error) {
-      alert(
+      toast.error(
         error.response?.data?.message || "Randevu alınırken bir hata oluştu.",
       );
     }

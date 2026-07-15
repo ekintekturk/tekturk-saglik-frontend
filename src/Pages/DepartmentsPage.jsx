@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const DepartmentsPage = () => {
@@ -8,6 +9,7 @@ const DepartmentsPage = () => {
   // HATA 2 DÜZELTİLDİ: Eksik olan state'ler eklendi
   const [name, setName] = useState("");
   const [showForm, setShowForm] = useState(false);
+  const [search, setSearch] = useState("");
 
   // HATA 3 DÜZELTİLDİ: Fonksiyonu dışarı aldık ki herkes kullanabilsin
   const fetchDepartments = async () => {
@@ -47,19 +49,24 @@ const DepartmentsPage = () => {
       );
 
       if (response.data.success) {
-        alert("Poliklinik başarıyla sisteme eklendi!");
+        toast.success("Poliklinik başarıyla sisteme eklendi!");
         setName("");
         setShowForm(false);
         fetchDepartments(); // Artık hata vermeyecek, tabloyu anında güncelleyecek
       }
     } catch (error) {
       console.error("Poliklinik eklenirken hata oluştu:", error);
-      alert(
+      toast.error(
         error.response?.data?.message ||
           "Ekleme başarısız! Admin yetkiniz olduğundan emin olun.",
       );
     }
   };
+
+  // Arama kutusuna gore anlik filtreleme (buyuk/kucuk harf duyarsiz)
+  const filteredDepartments = departments.filter((dep) =>
+    dep.name.toLocaleLowerCase("tr").includes(search.toLocaleLowerCase("tr")),
+  );
 
   return (
     <div>
@@ -115,6 +122,20 @@ const DepartmentsPage = () => {
         </div>
       ) : (
         <div className="card border-0 shadow-sm">
+          <div className="p-3 border-bottom">
+            <div className="input-group" style={{ maxWidth: "320px" }}>
+              <span className="input-group-text bg-white border-end-0">
+                <i className="bi bi-search text-muted"></i>
+              </span>
+              <input
+                type="text"
+                className="form-control border-start-0"
+                placeholder="Poliklinik ara..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+          </div>
           <div className="table-responsive">
             <table
               className="table table-hover mb-0"
@@ -128,7 +149,7 @@ const DepartmentsPage = () => {
                 </tr>
               </thead>
               <tbody>
-                {departments.map((dep, index) => (
+                {filteredDepartments.map((dep, index) => (
                   <tr key={dep.id} className="align-middle">
                     <td className="fw-bold ps-4">{index + 1}</td>
                     <td className="fw-medium text-dark">{dep.name}</td>
@@ -139,13 +160,15 @@ const DepartmentsPage = () => {
                     </td>
                   </tr>
                 ))}
-                {departments.length === 0 && (
+                {filteredDepartments.length === 0 && (
                   <tr>
                     <td
                       colSpan="3"
                       className="text-center py-5 text-muted fw-medium"
                     >
-                      Sistemde kayıtlı poliklinik bulunmamaktadır.
+                      {search
+                        ? "Aramanızla eşleşen poliklinik bulunamadı."
+                        : "Sistemde kayıtlı poliklinik bulunmamaktadır."}
                     </td>
                   </tr>
                 )}

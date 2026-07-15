@@ -11,7 +11,7 @@ const Sidebar = ({ onLogout }) => {
 
   return (
     <div
-      className="bg-dark text-white p-3 vh-100 d-flex flex-column"
+      className="app-sidebar text-white p-3 vh-100 d-flex flex-column"
       style={{ width: "260px" }}
     >
       {/* MARKA */}

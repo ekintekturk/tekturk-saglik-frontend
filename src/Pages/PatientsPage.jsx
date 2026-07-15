@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import axios from "axios";
 
 const PatientsPage = () => {
@@ -129,7 +130,7 @@ const PatientsPage = () => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (response.data.success) {
-        alert("Hasta hesabı başarıyla oluşturuldu!");
+        toast.success("Hasta hesabı başarıyla oluşturuldu!");
         setShowForm(false);
         fetchData();
         setFormData({
@@ -141,7 +142,7 @@ const PatientsPage = () => {
         });
       }
     } catch (error) {
-      alert("Ekleme başarısız! Lütfen bilgileri kontrol edin.");
+      toast.error("Ekleme başarısız! Lütfen bilgileri kontrol edin.");
     }
   };
 
@@ -164,18 +165,18 @@ const PatientsPage = () => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (response.data.success) {
-        alert("Hasta bilgileri başarıyla güncellendi!");
+        toast.success("Hasta bilgileri başarıyla güncellendi!");
         setShowEditModal(false);
         fetchData();
       }
     } catch (error) {
-      alert("Güncelleme başarısız oldu!");
+      toast.error("Güncelleme başarısız oldu!");
     }
   };
 
   const handleSaveExamination = async () => {
     if (!examForm.doctorId) {
-      alert("Lütfen işlemi gerçekleştiren doktoru seçiniz!");
+      toast.error("Lütfen işlemi gerçekleştiren doktoru seçiniz!");
       return;
     }
     try {
@@ -195,7 +196,7 @@ const PatientsPage = () => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (response.data.success) {
-        alert("Muayene başarıyla kaydedildi!");
+        toast.success("Muayene başarıyla kaydedildi!");
         setActiveTab("overview");
         setExamForm({
           doctorId: "",
@@ -209,7 +210,7 @@ const PatientsPage = () => {
       }
     } catch (error) {
       const backendMesaji = error.response?.data?.message || error.message;
-      alert("Sistem Uyarı Veriyor:\n" + backendMesaji);
+      toast.error("Sistem Uyarı Veriyor:\n" + backendMesaji);
     }
   };
 
@@ -219,7 +220,7 @@ const PatientsPage = () => {
       !vaccineForm.vaccineName ||
       !vaccineForm.doseNumber
     ) {
-      alert("Lütfen doktor, aşı adı ve dozajını eksiksiz seçiniz!");
+      toast.error("Lütfen doktor, aşı adı ve dozajını eksiksiz seçiniz!");
       return;
     }
     try {
@@ -237,7 +238,7 @@ const PatientsPage = () => {
         { headers: { Authorization: `Bearer ${token}` } },
       );
       if (response.data.success) {
-        alert("Aşı başarıyla hastanın e-Nabız sistemine işlendi!");
+        toast.success("Aşı başarıyla hastanın e-Nabız sistemine işlendi!");
         setActiveTab("overview");
         setVaccineForm({
           doctorId: "",
@@ -248,7 +249,7 @@ const PatientsPage = () => {
         openPatientCard(selectedPatient.id);
       }
     } catch (error) {
-      alert("Aşı kaydedilirken bir hata oluştu!");
+      toast.error("Aşı kaydedilirken bir hata oluştu!");
     }
   };
 

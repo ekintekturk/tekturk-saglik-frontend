@@ -1,10 +1,70 @@
-/* ===== Tektürk tasarım dokunuşları ===== */
+/* ===== Tektürk tasarım sistemi ===== */
+
+/* --- Marka paleti: klinik teal (Bootstrap varsayılan mavisinin yerine) --- */
+:root {
+  --bs-primary: #0d9488;
+  --bs-primary-rgb: 13, 148, 136;
+  --bs-link-color: #0d9488;
+  --bs-link-color-rgb: 13, 148, 136;
+  --bs-link-hover-color: #0f766e;
+  --bs-link-hover-color-rgb: 15, 118, 110;
+  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --bs-body-bg: #f1f5f9;
+  --bs-body-color: #1e293b;
+}
 
 body {
-  background-color: #f4f6f9;
+  background-color: #f1f5f9;
+  font-family: var(--bs-body-font-family);
+}
+
+.btn-primary {
+  --bs-btn-bg: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-bg: #0f766e;
+  --bs-btn-hover-border-color: #0f766e;
+  --bs-btn-active-bg: #115e59;
+  --bs-btn-active-border-color: #115e59;
+  --bs-btn-disabled-bg: #0d9488;
+  --bs-btn-disabled-border-color: #0d9488;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0d9488;
+  --bs-btn-border-color: #0d9488;
+  --bs-btn-hover-bg: #0d9488;
+  --bs-btn-hover-border-color: #0d9488;
+  --bs-btn-active-bg: #0d9488;
+  --bs-btn-active-border-color: #0d9488;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #5eead4;
+  box-shadow: 0 0 0 0.25rem rgba(13, 148, 136, 0.15);
+}
+
+/* --- Kartlar ve tablolar: yumuşak, tutarlı --- */
+.card {
+  border-radius: 14px;
+}
+
+.table thead th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 600;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 
 /* --- Kenar menü --- */
+.app-sidebar {
+  background-color: #0f172a;
+}
+
 .side-link {
   color: #cbd5e1 !important;
   padding: 10px 14px;
