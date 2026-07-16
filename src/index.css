@@ -115,6 +115,44 @@ body {
   flex-shrink: 0;
 }
 
+/* --- Mobil uyum: kenar menü hamburger ile açılır --- */
+.menu-btn {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sidebar-wrap {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1045;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar-wrap.acik {
+    transform: translateX(0);
+  }
+
+  .menu-karartma {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 1040;
+  }
+
+  main.container-fluid {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
 /* --- Kullanıcı avatarı (harflerden) --- */
 .avatar-initials {
   width: 42px;

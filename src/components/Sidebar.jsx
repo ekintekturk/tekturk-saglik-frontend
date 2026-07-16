@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-const Sidebar = ({ onLogout }) => {
+const Sidebar = ({ onLogout, onNavigate }) => {
   const userRole = localStorage.getItem("userRole");
 
   const roleLabels = {
@@ -30,20 +30,20 @@ const Sidebar = ({ onLogout }) => {
         {userRole === "Admin" && (
           <>
             <span className="side-label">Yönetim</span>
-            <NavLink to="/dashboard" className="nav-link side-link">
+            <NavLink to="/dashboard" className="nav-link side-link" onClick={onNavigate}>
               <i className="bi bi-speedometer2"></i> Genel Bakış
             </NavLink>
-            <NavLink to="/departments" className="nav-link side-link">
+            <NavLink to="/departments" className="nav-link side-link" onClick={onNavigate}>
               <i className="bi bi-building"></i> Poliklinik Yönetimi
             </NavLink>
-            <NavLink to="/doctors" className="nav-link side-link">
+            <NavLink to="/doctors" className="nav-link side-link" onClick={onNavigate}>
               <i className="bi bi-person-badge"></i> Doktor Yönetimi
             </NavLink>
           </>
         )}
 
         {(userRole === "Admin" || userRole === "Doctor") && (
-          <NavLink to="/patients" className="nav-link side-link">
+          <NavLink to="/patients" className="nav-link side-link" onClick={onNavigate}>
             <i className="bi bi-clipboard2-pulse"></i> Hasta Kayıtları
           </NavLink>
         )}
@@ -51,17 +51,17 @@ const Sidebar = ({ onLogout }) => {
         {userRole === "Patient" && (
           <>
             <span className="side-label">Sağlık İşlemlerim</span>
-            <NavLink to="/my-portal" className="nav-link side-link">
+            <NavLink to="/my-portal" className="nav-link side-link" onClick={onNavigate}>
               <i className="bi bi-heart-pulse"></i> Sağlık Portalım
             </NavLink>
-            <NavLink to="/appointment" className="nav-link side-link">
+            <NavLink to="/appointment" className="nav-link side-link" onClick={onNavigate}>
               <i className="bi bi-calendar-plus"></i> Randevu Oluştur
             </NavLink>
           </>
         )}
 
         <span className="side-label mt-4">Hesap</span>
-        <NavLink to="/profile" className="nav-link side-link">
+        <NavLink to="/profile" className="nav-link side-link" onClick={onNavigate}>
           <i className="bi bi-gear"></i> Profil ve Ayarlar
         </NavLink>
       </nav>

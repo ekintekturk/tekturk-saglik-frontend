@@ -20,6 +20,7 @@ import ProfilePage from "./Pages/ProfilePage";
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
   const [role, setRole] = useState(localStorage.getItem("userRole") || "");
+  const [menuAcik, setMenuAcik] = useState(false); // mobil menü durumu
 
   // Sayfa yenilendiğinde (F5) state'leri LocalStorage'dan tekrar doldurur.
   useEffect(() => {
@@ -66,15 +67,36 @@ function App() {
   return (
     <Router>
       <div className="d-flex vh-100 overflow-hidden">
-        {/* SOL MENÜ */}
-        <Sidebar onLogout={handleLogout} userRole={role} />
+        {/* SOL MENÜ (mobilde hamburger ile açılır) */}
+        <div className={`sidebar-wrap ${menuAcik ? "acik" : ""}`}>
+          <Sidebar
+            onLogout={handleLogout}
+            userRole={role}
+            onNavigate={() => setMenuAcik(false)}
+          />
+        </div>
+        {menuAcik && (
+          <div
+            className="menu-karartma d-lg-none"
+            onClick={() => setMenuAcik(false)}
+          ></div>
+        )}
 
         {/* SAĞ İÇERİK ALANI */}
         <div className="d-flex flex-column flex-grow-1 bg-light">
           <header className="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
-            <h5 className="m-0 text-primary fw-bold">
-              Tektürk Sağlık Sistemi
-            </h5>
+            <div className="d-flex align-items-center gap-2">
+              <button
+                className="btn btn-outline-secondary menu-btn"
+                onClick={() => setMenuAcik(true)}
+                aria-label="Menüyü aç"
+              >
+                <i className="bi bi-list fs-5"></i>
+              </button>
+              <h5 className="m-0 text-primary fw-bold">
+                Tektürk Sağlık Sistemi
+              </h5>
+            </div>
             <div className="d-flex align-items-center gap-3">
               <div className="text-end d-none d-sm-block">
                 <div
