@@ -1,8 +1,7 @@
 name: Canliya Deploy (Frontend)
 
 on:
-  push:
-    branches: [main]
+  # Canli sunucu kapatildi; otomatik deploy devre disi. Gerekirse Actions sekmesinden elle calistirilabilir.
   workflow_dispatch: # Actions sekmesinden elle de tetiklenebilsin
 
 jobs:

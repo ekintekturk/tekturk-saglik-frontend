@@ -1,22 +1,31 @@
-# React + Vite
+# Tektürk Sağlık – Health Management System (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React single-page application for the Tektürk health management system. Patients, doctors and admins each see their own screens.
 
-Currently, two official plugins are available:
+Backend API: [Saglik_backend](https://github.com/ekintekturk/Saglik_backend)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Role-based routing** for `Patient`, `Doctor` and `Admin`
+- **Admin:** dashboard statistics, department and doctor management
+- **Doctor:** patient list and details, recording examinations (diagnosis and prescription) and vaccinations
+- **Patient:** personal panel with appointments, diagnoses, prescriptions and vaccinations, appointment booking, and a downloadable **PDF medical report**
+- Central Axios setup that adds the JWT token to every request and sends the user back to the login page when the session expires
+- Toast notifications and a responsive Bootstrap layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19, Vite, React Router, Axios, Bootstrap, jsPDF + jspdf-autotable, react-hot-toast
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running locally
 
-## Canli Ortam
+**Requirements:** Node.js, and the backend API running locally
 
-Uygulama: https://tekturksaglik.com
+```bash
+npm install
+npm run dev
+```
 
-Her push sonrasi GitHub Actions sunucuda kodu cekip ilgili konteyneri yeniden derler (bkz. .github/workflows/deploy.yml).
+## Deployment
+
+The app ran in a Docker container behind Caddy on a VPS, deployed by a GitHub Actions workflow over SSH. The live demo has been taken offline, so the workflow now runs only when triggered manually.
